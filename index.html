@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scorecairn</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="identity">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M20 2 38 20 20 38 2 20Z" stroke="#fff" stroke-width="2" fill="none" />
+            <path d="M20 7 33 20 20 33Z" fill="#ffe152" />
+            <path d="M20 7 7 20 20 20Z" fill="#fff" />
+          </svg>
+          <h1>Scorecairn</h1>
+        </div>
+        <div class="actions">
+          <button id="language" lang="zh-Hans">简体中文</button>
+          <button id="download" disabled>
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path
+                d="M10 2V13M5 8l5 5 5-5M3 13V17H17V13"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              /></svg
+            ><span data-i="download"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="intro">
+        <div>
+          <h2 data-i="title"></h2>
+          <p data-i="subtitle"></p>
+        </div>
+        <div>
+          <label for="preset" data-i="course"></label>
+          <select id="preset">
+            <option value="city" data-i="city"></option>
+            <option value="tie" data-i="tieCase"></option>
+            <option value="cutoff" data-i="cutoff"></option>
+            <option value="custom" data-i="custom" disabled></option>
+          </select>
+        </div>
+      </section>
+      <div id="status" role="status"></div>
+      <section id="workspace" hidden>
+        <div class="map card">
+          <div class="maphead">
+            <div class="row">
+              <h3 data-i="compare"></h3>
+              <small data-i="schematic"></small>
+            </div>
+            <div class="tabs" role="group" data-label="compare">
+              <button id="best" data-i="best"></button>
+              <button id="with"></button>
+              <button id="without"></button>
+            </div>
+          </div>
+          <div class="drawing">
+            <svg id="chart" role="img" aria-labelledby="mapTitle mapDesc" viewBox="0 0 600 432"></svg>
+          </div>
+          <div class="mapfoot">
+            <div class="legend">
+              <span><i class="base"></i><span data-i="base"></span></span>
+              <span><i class="visit"></i><span data-i="visited"></span></span>
+              <span><i class="active"></i><span data-i="selected"></span></span>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              <div id="route"></div>
+              <div class="data">
+                <div><small data-i="net"></small><strong id="net"></strong></div>
+                <div><small data-i="elapsed"></small><strong id="elapsed"></strong></div>
+                <div><small data-i="orders"></small><strong id="orders"></strong></div>
+              </div>
+              <p id="breakdown"></p>
+            </div>
+          </div>
+        </div>
+
+        <section class="inspect card">
+          <div class="row">
+            <h3><label for="control" data-i="control"></label></h3>
+            <select id="control"></select>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <div class="stateLine"><strong id="state"></strong><span id="worth"></span></div>
+            <p id="meaning"></p>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col" data-i="visit"></th>
+                  <th scope="col" data-i="net"></th>
+                  <th scope="col" data-i="elapsed"></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" data-i="include"></th>
+                  <td id="visitNet"></td>
+                  <td id="visitTime"></td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i="skip"></th>
+                  <td id="skipNet"></td>
+                  <td id="skipTime"></td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="thresholds">
+              <div><small data-i="tie"></small><strong id="tie"></strong></div>
+              <div><small data-i="force"></small><strong id="force"></strong></div>
+            </div>
+            <p id="result"></p>
+          </div>
+          <form id="reprice">
+            <label for="price" id="priceLabel"></label>
+            <div class="editorRow">
+              <input id="price" type="number" min="0" max="10000" step="1" required /><button
+                id="apply"
+                class="dark"
+                type="submit"
+                data-i="apply"
+              ></button>
+            </div>
+            <p id="preview" role="status"></p>
+          </form>
+        </section>
+      </section>
+
+      <section class="context">
+        <h3 data-i="timing"></h3>
+        <p id="rules"></p>
+        <p id="source"></p>
+      </section>
+      <details id="joint">
+        <summary data-i="joint"></summary>
+        <p data-i="jointIntro"></p>
+        <div class="stateLine">
+          <button id="challenge" class="dark" data-i="run"></button>
+          <div><span data-i="radius"></span> <strong id="radius" role="status">—</strong></div>
+        </div>
+        <div id="comparison" hidden>
+          <p id="changes"></p>
+          <p id="oldSet"></p>
+          <p id="newSet"></p>
+          <button id="applyChallenge" data-i="applyJoint"></button>
+        </div>
+      </details>
+      <details id="guide">
+        <summary data-i="guide"></summary>
+        <p data-i="guide1"></p>
+        <p data-i="guide2"></p>
+        <p data-i="guide3"></p>
+      </details>
+      <details id="editor">
+        <summary data-i="edit"></summary>
+        <p id="spec" data-i="spec"></p>
+        <p data-i="spec2"></p>
+        <label for="json" data-i="json"></label>
+        <textarea id="json" rows="12" spellcheck="false" aria-describedby="spec"></textarea>
+        <p id="error" role="alert"></p>
+        <div class="actions">
+          <button id="load" class="dark" data-i="load"></button
+          ><button id="reset" data-i="reset"></button>
+        </div>
+      </details>
+    </main>
+    <footer class="wrap"><span data-i="note"></span><a href="./LICENSE" data-i="license"></a></footer>
+  </body>
+</html>
