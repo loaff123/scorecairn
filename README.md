@@ -1,5 +1,7 @@
 # Scorecairn
 
+[Open the course explorer · 在线体验](https://loaff123.github.io/scorecairn/)
+
 Control 6 is worth 40 points. Give it 50 and the best route through it ties on score but loses by 13 seconds. Give it 51 and **every winning route has to visit it**.
 
 Scorecairn helps volunteers test small score-orienteering courses before an event. Compare routes that visit and skip a control, see exactly when that choice changes, then check whether small changes across several controls could overturn the result. Each score includes late penalties. Equal scores favour the earlier finish.
